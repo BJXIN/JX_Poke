@@ -1,0 +1,108 @@
+/* ==========================================================================
+   首页专属样式 (Home Page Styles)
+   ========================================================================== */
+/* 首页对 common.css 里 body 的差异覆盖（只覆盖居中与内边距，flex 布局仍由 common.css 提供） */
+body {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.home-container {
+    background: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    max-width: 480px;
+    width: 100%;
+}
+
+.home-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home-subtitle {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.nav-links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nav-card-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 50px;
+    background: #f7f9fa;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2c6fbb;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+/* 无 href 的卡片靠 tabindex 聚焦，给键盘用户一个可见焦点环 */
+.nav-card-btn:focus-visible {
+    outline: 2px solid #2c6fbb;
+    outline-offset: 2px;
+}
+
+.nav-card-btn:hover {
+    background: #f0f5fa;
+    border-color: #2c6fbb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(44, 111, 187, 0.15);
+}
+
+.nav-card-btn .icon-left {
+    position: absolute;
+    left: 20px;
+    transition: transform 0.25s ease;
+}
+
+.nav-card-btn .icon-right {
+    position: absolute;
+    right: 20px;
+    transform: scaleX(-1);
+    transition: transform 0.25s ease;
+}
+
+.nav-card-btn:hover .icon-left {
+    transform: translateX(-2px);
+}
+
+.nav-card-btn:hover .icon-right {
+    transform: scaleX(-1) translateX(-2px);
+}
+
+.nav-card-btn span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.home-footer {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #888;
+}

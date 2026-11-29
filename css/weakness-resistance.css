@@ -1,0 +1,225 @@
+/* ==========================================================================
+   属性弱点与抗性页专属样式 (Weakness & Resistance Page Styles) - 放大圆盘版
+   ========================================================================== */
+/* body 的纵向 flex 布局 / 铺满视口 / overflow-x 统一由 common.css 提供，此处不再重复声明 */
+
+/* 页面内容容器：原来的 body 宽度限制搬到这里，正文仍保持 700px 居中，页脚不再受它影响 */
+.page-wrap {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.relation-info-panel {
+    background: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.relation-info-panel h3 {
+    font-size: 16px;
+    color: #2c6fbb;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.relation-flow-box {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+    min-height: 65px;
+    width: 100%;
+}
+
+.flow-side.left-side {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.flow-side.right-side {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.flow-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    justify-self: center;
+}
+
+.flow-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.flow-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #666;
+}
+
+.flow-label.weak-title { color: #d32f2f; }
+.flow-label.resist-title { color: #1565c0; }
+
+.flow-icons-list {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.flow-icon-card {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e0e6ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+}
+
+.flow-icon-card img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.flow-icon-card.weak-card { border-color: #ffcdd2; background: #fff5f5; }
+.flow-icon-card.resist-card { border-color: #bbdefb; background: #f0f7ff; }
+.flow-icon-card.current-card { border-color: #2c6fbb; background: #f0f5fa; transform: scale(1.08); }
+
+.flow-icon-card.empty-card {
+    border: 2px dashed #cbd5e1;
+    background: #f8fafc;
+}
+
+.flow-or-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+}
+
+.flow-arrow {
+    font-size: 15px;
+    color: #aaa;
+    font-weight: 850;
+    flex-shrink: 0;
+}
+
+.empty-status {
+    font-size: 13px;
+    color: #999;
+    font-style: italic;
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* 放大后的环形属性速选面板 */
+.property-selector-wheel {
+    position: relative;
+    width: min(380px, 100%);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    margin: 10px auto;
+    background: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* 环形节点分布：原 weakness-resistance.html 里每个节点上的内联 style 抽离到这里，按 data-type 定位
+   （中心节点 top/left 50% 已在下文 .center-node 规则中给出）
+   9 个节点统一落在半径 34% 的正圆上，每个相隔 40°，整体向圆心收拢、间距均等 */
+.property-selector-wheel .energy-img-item[data-type="c"]  { top: 16%; left: 50%; }
+.property-selector-wheel .energy-img-item[data-type="h"]  { top: 24%; left: 72%; }
+.property-selector-wheel .energy-img-item[data-type="s"]  { top: 44%; left: 84%; }
+.property-selector-wheel .energy-img-item[data-type="l"]  { top: 67%; left: 79%; }
+.property-selector-wheel .energy-img-item[data-type="ch"] { top: 82%; left: 62%; }
+.property-selector-wheel .energy-img-item[data-type="d"]  { top: 82%; left: 38%; }
+.property-selector-wheel .energy-img-item[data-type="e"]  { top: 67%; left: 21%; }
+.property-selector-wheel .energy-img-item[data-type="g"]  { top: 44%; left: 16%; }
+.property-selector-wheel .energy-img-item[data-type="lo"] { top: 24%; left: 28%; }
+
+/* 环形节点：加 .property-selector-wheel 限定，避免与 standard-format.css 中同名的 .energy-img-item（网格图标）互相覆盖
+   边框恢复为最初的白底圆 + 2px 浅灰描边 + 轻投影（悬停描边转蓝、选中加浅蓝底与光圈）；
+   节点 52px 以容纳 45 × 45px 图标 */
+.property-selector-wheel .energy-img-item {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #e0e6ed;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    transform: translate(-50%, -50%);
+}
+
+.property-selector-wheel .energy-img-item:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    border-color: #2c6fbb;
+    box-shadow: 0 5px 14px rgba(44, 111, 187, 0.25);
+    z-index: 10;
+}
+
+.property-selector-wheel .energy-img-item.active {
+    border-color: #2c6fbb;
+    background: #f0f5fa;
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px rgba(44, 111, 187, 0.25);
+    z-index: 10;
+}
+
+.property-selector-wheel .energy-img-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+.property-selector-wheel .energy-img-item.center-node {
+    top: 50%;
+    left: 50%;
+}

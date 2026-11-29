@@ -1,0 +1,99 @@
+/* ==========================================================================
+   公共全局样式 (Common & Global Styles)
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f0f4f8;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   通用页脚版权栏（全站统一宽度：100% 铺满，不随正文容器宽度变化）
+   使用前提：body 必须是 flex 纵向布局且不带左右内边距/宽度限制，
+   正文宽度限制请放在各自页面自己的内容容器里（如 .page-wrap / .home-container）
+   ========================================================================== */
+.page-footer {
+  width: 100%;
+  max-width: none;
+  margin-top: auto;
+  flex-shrink: 0;
+  padding: 22px 24px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #f7f9fa;
+  border-top: 1px solid #e0e6ed;
+  text-align: center;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.footer-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.footer-links::-webkit-scrollbar {
+  display: none;
+}
+
+/* 窄屏下页脚链接改为换行居中，避免出现隐藏的横向滚动内容 */
+@media (max-width: 640px) {
+  .footer-links {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-x: visible;
+    gap: 8px 12px;
+  }
+}
+
+.footer-link {
+  color: #2c6fbb;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #1a497b;
+  text-decoration: underline;
+}
+
+.footer-divider {
+  color: #d0dbe5;
+  font-size: 13px;
+  user-select: none;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: #666;
+  user-select: none;
+}

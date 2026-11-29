@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>属性弱点&抗性</title>
+	<link rel="icon" href="../img/ui/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/floating-widgets.css">
+  <link rel="stylesheet" href="../css/pokemon-fall.css">
+    <link rel="stylesheet" href="../css/weakness-resistance.css">
+	<script src="../js/floating-widgets.js"></script>
+  <script src="../js/pokemon-sprites.js"></script>
+  <script src="../js/pokemon-fall.js"></script>
+    <script src="../js/main.js"></script>
+</head>
+
+<body>
+
+<div class="page-wrap">
+
+    <!-- 1. 属性的弱点&抗性说明面板 -->
+    <div class="relation-info-panel" id="infoPanel">
+        <h3 id="infoTitle">📌 属性的弱点&抗性说明</h3>
+        <div class="relation-flow-box" id="infoContent">
+            <span class="empty-status">请点击下方属性图标查看详情</span>
+        </div>
+    </div>
+
+    <!-- 2. 环形属性速选面板（各节点位置由 css/weakness-resistance.css 中 [data-type] 规则控制，此处不再写内联 style） -->
+    <div class="property-selector-wheel" id="propertyWheel">
+        <div class="energy-img-item" data-type="c" title="草属性"><img src="../img/types/type-grass.png" alt="草"></div>
+        <div class="energy-img-item" data-type="h" title="火属性"><img src="../img/types/type-fire.png" alt="火"></div>
+        <div class="energy-img-item" data-type="s" title="水属性"><img src="../img/types/type-water.png" alt="水"></div>
+        <div class="energy-img-item" data-type="l" title="雷属性"><img src="../img/types/type-lightning.png" alt="雷"></div>
+        <div class="energy-img-item" data-type="ch" title="超属性"><img src="../img/types/type-psychic.png" alt="超"></div>
+        <div class="energy-img-item" data-type="d" title="格斗属性"><img src="../img/types/type-fighting.png" alt="格斗"></div>
+        <div class="energy-img-item" data-type="e" title="恶属性"><img src="../img/types/type-darkness.png" alt="恶"></div>
+        <div class="energy-img-item" data-type="g" title="钢属性"><img src="../img/types/type-metal.png" alt="钢"></div>
+        <div class="energy-img-item" data-type="lo" title="龙属性"><img src="../img/types/type-dragon.png" alt="龙"></div>
+
+        <!-- 正中心的无色属性 -->
+        <div class="energy-img-item center-node" data-type="w" title="无色属性"><img src="../img/types/type-colorless.png" alt="无色"></div>
+    </div>
+
+</div><!-- /.page-wrap -->
+
+	<!-- 属性页交互逻辑（原内联脚本已抽离到 js/weakness-resistance.js） -->
+	<script src="../js/weakness-resistance.js"></script>
+
+	<!-- 公共页脚栏：统一由 js/footer.js 生成，改一处全站生效 -->
+	<script src="../js/footer.js"></script>
+
+</body>
+</html>
