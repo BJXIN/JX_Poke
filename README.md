@@ -13,7 +13,6 @@
 ## 1. 目录结构
 
 ```
-JX_Poke/
 ├─ index.html                    首页（卡片式入口）
 ├─ html/                         内容页（子目录页面，引用统一用 ../ 前缀）
 │  ├─ standard-format.html       H、I、J 赛制卡牌参考
