@@ -2,7 +2,7 @@
 
 宝可梦 PTCG 实用速查站，**纯静态**项目：无构建、无依赖、不跑服务器，仓库里每个 `.html` 双击（`file://`）即可打开。
 
-> 根目录的 `README.md` 与 `docs/README.md` 内容一致（改一处记得同步另一处）；文中所有代码/图片路径均相对**项目根目录**。
+> 文中所有代码/图片路径均相对**项目根目录**。
 
 - 入口页：`index.html`
 - 内容页：`html/standard-format.html`（H、I、J 赛制卡牌参考）、`html/weakness-resistance.html`（属性弱点 & 抗性速查）
@@ -39,8 +39,7 @@ JX_Poke/
 │     ├─ eevee-family/ starters/ route-bug/ route-bird/ route-rodent/
 │     ├─ electric-mouse/ goofy-faces/ baby/ paradox/ fossil/
 │     └─ legendary/ mythical/ pseudo-legendary/ ultra-beast/
-└─ docs/                          项目文档（本 README 也在这里）
-   ├─ README.md                  项目说明（本文件）
+└─ docs/                          项目文档
    └─ 宝可梦分类对照清单.md        精灵池 15 组分类对照 + 全量图鉴号索引（由数据生成）
 ```
 
