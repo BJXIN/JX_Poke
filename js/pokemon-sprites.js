@@ -1,21 +1,21 @@
 /* ==========================================================================
-   掉落特效精灵池数据 (Pokemon Fall Sprite Pool)
+   掉落特效宝可梦池数据 (Pokemon Fall Sprite Pool)
    图片来源：PokeAPI sprites，已全部下载到本地 img/pokemon/<分组 id>/<图鉴编号>.png
    结构：window.POKEMON_SPRITE_GROUPS = [{ id, name, wide?, sprites: [{ name, dex, file }] }]
    路径：file 是相对 img/ 目录的路径，使用方自行拼前缀
          （根目录页面 'img/'，html 子目录页面 '../img/'，见 js/pokemon-fall.js 的 BASE_PATH）
    分组（共 15 组 472 只，顺序即面板卡片顺序，彼此平行不分层）：
      初代151 / 伊布家族 / 御三家 / 家门虫 / 家门鸟 / 家门鼠 / 电气鼠 / 憨头呆脑 / 宝宝宝可梦 /
-     化石宝可梦 / 悖谬宝可梦 / 幻之宝可梦 / 传说的宝可梦 / 准神 / 究极异兽
+     化石宝可梦 / 悖谬宝可梦 / 幻之宝可梦 / 传说宝可梦 / 准神 / 究极异兽
    首组「初代151」：图鉴号 1–151 全收录，是未勾选任何分组时的默认池；
          带 wide: true，设置面板里该卡片跨两列（长度等于两个小卡片之和）
    收录范围：逐组见 docs/宝可梦分类对照清单.md
    家门虫 / 家门鸟 / 家门鼠：收录该系完整进化链（含分支进化的所有分支），
          链内按进化顺序连续排列；一个世代有多种初期虫 / 鸟时全部收录
          （如关都的绿毛虫线与独角虫线、帕底亚的怒鹦哥与电海燕）
-   用途：掉落特效按组勾选精灵池，勾选结果存 localStorage (pokemon_fall_groups)
+   用途：掉落特效按组勾选宝可梦池，勾选结果存 localStorage (pokemon_fall_groups)
    注意：本文件必须在 js/pokemon-fall.js 之前加载
-   新增精灵：把图片放进对应分组文件夹，再在此处补一行 { name, dex, file }
+   新增宝可梦：把图片放进对应分组文件夹，再在此处补一行 { name, dex, file }
    ========================================================================== */
 window.POKEMON_SPRITE_GROUPS = [
   {
@@ -475,7 +475,7 @@ window.POKEMON_SPRITE_GROUPS = [
   },
   {
     id: 'legendary',
-    name: '传说的宝可梦',
+    name: '传说宝可梦',
     sprites: [
       { name: '急冻鸟', dex: 144, file: 'pokemon/legendary/144.png' },
       { name: '闪电鸟', dex: 145, file: 'pokemon/legendary/145.png' },

@@ -27,19 +27,19 @@
 ├─ js/
 │  ├─ floating-widgets.js        通用悬浮工具组（返回主页 + 回到顶部，可被其他模块插入按钮）
 │  ├─ footer.js                  公共页脚生成器（版权 + 链接组）
-│  ├─ pokemon-sprites.js         掉落精灵池数据（15 组 472 只，首组「初代151」跨两列且为默认分组）
+│  ├─ pokemon-sprites.js         掉落宝可梦池数据（15 组 472 只，首组「初代151」跨两列且为默认分组）
 │  ├─ pokemon-fall.js            掉落特效 + 全局开关 + 分组选择设置面板
 │  ├─ main.js                    通用页面交互（分类抽屉、data-href 跳转、目录高亮、侧栏折叠）
 │  └─ weakness-resistance.js     属性页交互（环形选择、弱点抗性面板）
 ├─ img/
 │  ├─ ui/                        界面图标（favicon、皮卡丘开关两态、回顶、首页卡片图标等）
 │  ├─ types/                     10 个属性图标（type-*.png，属性页 + 赛制页基本能量共用）
-│  └─ pokemon/                   掉落精灵池，按分组分子目录（15 个组共 472 只，目录名 = 分组 id）
+│  └─ pokemon/                   掉落宝可梦池，按分组分子目录（15 个组共 472 只，目录名 = 分组 id）
 │     ├─ eevee-family/ starters/ route-bug/ route-bird/ route-rodent/
 │     ├─ electric-mouse/ goofy-faces/ baby/ paradox/ fossil/
 │     └─ legendary/ mythical/ pseudo-legendary/ ultra-beast/
 └─ docs/                          项目文档
-   └─ 宝可梦分类对照清单.md        精灵池 15 组分类对照 + 全量图鉴号索引（由数据生成）
+   └─ 宝可梦分类对照清单.md        宝可梦池 15 组分类对照 + 全量图鉴号索引（由数据生成）
 ```
 
 ---
@@ -108,7 +108,7 @@ CSS 层叠顺序固定为：**公共基础 → 悬浮组件 → 功能模块 →
 `type-grass / fire / water / lightning / psychic / fighting / darkness / metal / dragon / colorless .png`
 属性页环形选择器、赛制页基本能量共用同一套。
 
-**`img/pokemon/<分组 id>/<图鉴编号>.png`：掉落精灵池（472 张，15 组）**
+**`img/pokemon/<分组 id>/<图鉴编号>.png`：掉落宝可梦池（472 张，15 组）**
 
 顺序即设置面板的卡片顺序：
 
@@ -126,7 +126,7 @@ CSS 层叠顺序固定为：**公共基础 → 悬浮组件 → 功能模块 →
 | 10 | `fossil/` | 化石宝可梦 | 25 | 图鉴分类栏即「化石宝可梦」 |
 | 11 | `paradox/` | 悖谬宝可梦 | 22 | 古代种 + 未来种 |
 | 12 | `mythical/` | 幻之宝可梦 | 23 | 需配信获得 |
-| 13 | `legendary/` | 传说的宝可梦 | 69 | 原一级神 25 + 二级神 46 合并 |
+| 13 | `legendary/` | 传说宝可梦 | 69 | 原一级神 25 + 二级神 46 合并 |
 | 14 | `pseudo-legendary/` | 准神 | 10 | 600 种族值 + 三段进化 + 慢速成长 |
 | 15 | `ultra-beast/` | 究极异兽 | 11 | UB 7 只 + 追加 4 只 |
 
@@ -199,7 +199,7 @@ var LINK_GROUPS = {
 - 顺序要求：`floating-widgets.js` → `pokemon-sprites.js` → `pokemon-fall.js`。
 - 自动添加两个按钮：开关（皮卡丘图标，点亮后蓝底）→ 设置齿轮（**仅开关点亮时出现**，紧跟开关下方）。
 - 面板行为：15 个分组卡片多选（首张「初代151」跨两列，长度等于两个小卡片之和）、勾选即生效；「全选 / 清空」；不显示每组的只数；文字全部居中；点外部或 `Esc` 收起。
-- 精灵图片**全部本地化**在 `img/pokemon/<分组 id>/`，不再请求网络；图片缺失时该粒子自动跳过，不会出现破图。
+- 宝可梦图片**全部本地化**在 `img/pokemon/<分组 id>/`，不再请求网络；图片缺失时该粒子自动跳过，不会出现破图。
 - 想只用数据不要特效：单独引用 `pokemon-sprites.js`，读 `window.POKEMON_SPRITE_GROUPS`。
 
 数据结构（`file` 是**相对 `img/` 目录**的路径，使用方自己拼前缀）：
@@ -232,7 +232,7 @@ window.POKEMON_SPRITE_GROUPS = [
 | `fossil` | 化石宝可梦 | 25 |
 | `paradox` | 悖谬宝可梦 | 22 |
 | `mythical` | 幻之宝可梦 | 23 |
-| `legendary` | 传说的宝可梦 | 69 |
+| `legendary` | 传说宝可梦 | 69 |
 | `pseudo-legendary` | 准神 | 10 |
 | `ultra-beast` | 究极异兽 | 11 |
 | — | 合计 | **472** |
@@ -294,7 +294,7 @@ window.POKEMON_SPRITE_GROUPS = [
 
 1. **命名规范**：全小写 + 连字符 + 英文语义名；页面与专属 CSS/JS 同名（`standard-format.html` ↔ `standard-format.css`）。
 2. **路径规则**：根目录页面用 `css/`、`js/`、`img/`；`html/` 子目录页面统一 `../` 前缀（悬浮组与掉落模块内部已自动处理）。
-3. **图片分类**：`img/` 下不再平铺文件——界面图标放 `img/ui/`，属性图标放 `img/types/`，掉落精灵按分组放 `img/pokemon/<分组 id>/`；新增图片按类别归位，不要堆在 `img/` 根。
+3. **图片分类**：`img/` 下不再平铺文件——界面图标放 `img/ui/`，属性图标放 `img/types/`，掉落宝可梦按分组放 `img/pokemon/<分组 id>/`；新增图片按类别归位，不要堆在 `img/` 根。
 4. **`index.html` 保持原样**：卡片内版权，不接公共页脚、不加返回主页/回顶按钮；改首页时不要顺手塞公共页脚。
 5. **CSS 写在文件里**：页面不要写内联 `style`；一次性微调也应落到对应 CSS（历史上的节点定位、规则框颜色都已抽到 CSS）。
 6. **JS 抽在文件里**：页面不要写内联脚本；新逻辑按「通用 → `js/main.js` / 功能模块；页面专属 → 同名 js」放。
@@ -323,7 +323,7 @@ window.POKEMON_SPRITE_GROUPS = [
 | 掉落下落速度 / 水平范围 | `js/pokemon-fall.js` 的 `duration`（5~9s）、`startLeft`（2~92vw） |
 | 生成频率 | `js/pokemon-fall.js` 的 `setInterval(…, 300)` |
 | 分组名称 / 增删分组 | `js/pokemon-sprites.js`（分组与成员对照见 `docs/宝可梦分类对照清单.md`）；新增图片放 `img/pokemon/<分组 id>/` |
-| 新增/替换精灵图片 | 覆盖同名 `img/pokemon/<分组 id>/<图鉴编号>.png` 即可，不用改代码 |
+| 新增/替换宝可梦图片 | 覆盖同名 `img/pokemon/<分组 id>/<图鉴编号>.png` 即可，不用改代码 |
 | 界面图标 / 属性图标 | `img/ui/`、`img/types/`（引用路径为 `img/ui/…`、`img/types/…`） |
 | 面板文字、间距、居中 | `css/pokemon-fall.css` 第 2 段（设置面板） |
 | 页脚版权文字 | `js/footer.js` 的 `FOOTER_COPYRIGHT` |

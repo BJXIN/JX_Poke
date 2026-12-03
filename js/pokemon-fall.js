@@ -2,7 +2,7 @@
  *
  * 用法：引用顺序不能乱，本文件必须放在前面两行之后
  *   <script src="js/floating-widgets.js"></script>    （提供悬浮工具组，本文件把按钮插进去）
- *   <script src="js/pokemon-sprites.js"></script>     （提供 15 组精灵池数据，首组为默认的初代151）
+ *   <script src="js/pokemon-sprites.js"></script>     （提供 15 组宝可梦池数据，首组为默认的初代151）
  *   <script src="js/pokemon-fall.js"></script>        （本文件：掉落特效 + 开关 + 设置面板）
  *
  * 行为：
@@ -44,14 +44,14 @@
     }
 
     /* ------------------------------------------------------------------
-       4.0 精灵池与分组筛选
+       4.0 宝可梦池与分组筛选
        分组数据来自 js/pokemon-sprites.js，
        勾选结果存 localStorage（pokemon_fall_groups），全站共用同一份设置
        ------------------------------------------------------------------ */
     const SPRITE_GROUPS = Array.isArray(window.POKEMON_SPRITE_GROUPS) ? window.POKEMON_SPRITE_GROUPS : [];
     const ALL_GROUP_IDS = SPRITE_GROUPS.map(function (group) { return group.id; });
     const GROUPS_STORAGE_KEY = "pokemon_fall_groups";
-    const DEFAULT_GROUP_ID = "gen1-151"; // 未选任何分组时的默认精灵池（初代 151 只）
+    const DEFAULT_GROUP_ID = "gen1-151"; // 未选任何分组时的默认宝可梦池（初代 151 只）
 
     // 数据文件没加载成功时的兜底（保留原默认的伊布家族 9 只，使用本地图片）
     // 路径均相对于 img/ 目录
@@ -73,7 +73,7 @@
         if (Array.isArray(saved)) {
           const valid = saved.filter(function (id) { return ALL_GROUP_IDS.indexOf(id) !== -1; });
           if (valid.length) return valid;
-          if (saved.length === 0) return []; // 用户曾主动清空 → 保持空选择，精灵池回落默认分组（初代151）
+          if (saved.length === 0) return []; // 用户曾主动清空 → 保持空选择，宝可梦池回落默认分组（初代151）
         }
       } catch (err) {
         // 本地数据损坏时忽略，回落到默认
@@ -168,7 +168,7 @@
 
     function updateSummary() {
       if (!SPRITE_GROUPS.length) {
-        summaryEl.textContent = "未读取到精灵池数据";
+        summaryEl.textContent = "未读取到宝可梦数据";
         return;
       }
       if (!selectedGroupIds.length) {
@@ -182,7 +182,7 @@
       groupsBox.innerHTML = "";
 
       if (!SPRITE_GROUPS.length) {
-        groupsBox.innerHTML = `<p class="settings-panel-empty">未读取到精灵池数据，请检查 js/pokemon-sprites.js 是否正确加载。</p>`;
+        groupsBox.innerHTML = `<p class="settings-panel-empty">未读取到宝可梦数据，请检查 js/pokemon-sprites.js 是否正确加载。</p>`;
         return;
       }
 
@@ -208,7 +208,7 @@
       });
     }
 
-    // 勾选变化后：存盘 → 重算精灵池 → 刷新面板与汇总
+    // 勾选变化后：存盘 → 重算宝可梦池 → 刷新面板与汇总
     function applyGroupSelection() {
       saveSelectedGroups();
       rebuildSpritePool();
@@ -296,7 +296,7 @@
       img.style.height = `${size}px`;
       img.style.animationDuration = `${duration}s`;
 
-      // 跨页面跳转后的初次加载赋随机负延迟，让精灵一开始就错落分布在屏幕中
+      // 跨页面跳转后的初次加载赋随机负延迟，让宝可梦一开始就错落分布在屏幕中
       if (initialDelay) {
         const randomDelay = Math.random() * -duration;
         img.style.animationDelay = `${randomDelay}s`;
@@ -330,7 +330,7 @@
 
         if (!timer) {
           if (isInitialLoad) {
-            // 初次加载时瞬间散落不同进度的精灵，实现无缝衔接
+            // 初次加载时瞬间散落不同进度的宝可梦，实现无缝衔接
             for (let i = 0; i < 20; i++) {
               createPokemon(true);
             }
