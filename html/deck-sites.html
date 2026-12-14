@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡组站点</title>
+    <link rel="icon" href="../img/ui/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/floating-widgets.css">
+    <link rel="stylesheet" href="../css/pokemon-fall.css">
+    <link rel="stylesheet" href="../css/deck-sites.css">
+    <script src="../js/floating-widgets.js"></script>
+    <script src="../js/pokemon-sprites.js"></script>
+    <script src="../js/pokemon-fall.js"></script>
+    <script src="../js/main.js"></script>
+</head>
+
+<body>
+
+<div class="page-wrap">
+
+    <!-- 1. 页面大标题 -->
+    <div class="page-title">
+        <img src="../img/ui/pokeball.png" width="36" height="36" alt="">
+        卡组站点
+        <img src="../img/ui/pokeball.png" width="36" height="36" alt="">
+    </div>
+
+    <p class="page-intro">
+        收录常用的宝可梦卡牌组卡与查卡站点，左侧中文站、右侧外文站，点击卡片在新标签页打开
+    </p>
+
+    <!-- 2. 左右两栏：中文站 / 外文站 -->
+    <div class="site-columns">
+
+        <!-- ===== 左栏：中文站 ===== -->
+        <section class="site-column">
+            <div class="column-head">
+                <span class="column-title">中文站</span>
+                <span class="column-hint">简中 / 繁中</span>
+            </div>
+
+            <div class="site-list">
+
+                <a class="site-card" data-href="https://tcg.mik.moe/" role="link" tabindex="0" aria-label="第零区观测站">
+                    <img class="site-badge" src="../img/sites/mik.png" alt="第零区观测站图标">
+                    <span class="site-body">
+                        <span class="site-name">第零区观测站</span>
+                        <span class="site-host">tcg.mik.moe</span>
+                        <span class="site-desc">简中卡组统计、上位占比与完整卡表</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://www.pokemon.cn/" role="link" tabindex="0" aria-label="宝可梦卡牌 简中官网">
+                    <img class="site-badge" src="../img/sites/pokemoncn.png" alt="宝可梦卡牌图标">
+                    <span class="site-body">
+                        <span class="site-name">宝可梦卡牌（简中官网）</span>
+                        <span class="site-host">pokemon.cn</span>
+                        <span class="site-desc">官方公告、赛事信息与卡牌介绍</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://asia.pokemon-card.com/tw/" role="link" tabindex="0" aria-label="宝可梦卡牌 繁中台湾官网">
+                    <img class="site-badge" src="../img/sites/asia.png" alt="宝可梦卡牌繁中图标">
+                    <span class="site-body">
+                        <span class="site-name">宝可梦卡牌 繁中（台湾）</span>
+                        <span class="site-host">asia.pokemon-card.com/tw</span>
+                        <span class="site-desc">繁中赛制、卡牌资料与赛事活动</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://asia.pokemon-card.com/hk/" role="link" tabindex="0" aria-label="宝可梦卡牌 繁中香港官网">
+                    <img class="site-badge" src="../img/sites/asia.png" alt="宝可梦卡牌繁中图标">
+                    <span class="site-body">
+                        <span class="site-name">宝可梦卡牌 繁中（香港）</span>
+                        <span class="site-host">asia.pokemon-card.com/hk</span>
+                        <span class="site-desc">繁中赛制、卡牌资料与赛事活动</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ===== 右栏：外文站 ===== -->
+        <section class="site-column">
+            <div class="column-head">
+                <span class="column-title">外文站</span>
+                <span class="column-hint">日版 / 国际</span>
+            </div>
+
+            <div class="site-list">
+
+                <a class="site-card" data-href="https://limitlesstcg.com/" role="link" tabindex="0" aria-label="Limitless TCG">
+                    <img class="site-badge site-badge--wide" src="../img/sites/limitless.png" alt="Limitless TCG 图标">
+                    <span class="site-body">
+                        <span class="site-name">Limitless TCG</span>
+                        <span class="site-host">limitlesstcg.com</span>
+                        <span class="site-desc">全球赛事上位卡组数据库，可按赛制与卡表筛选</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://www.cardforgeapp.gg/" role="link" tabindex="0" aria-label="CardForge">
+                    <img class="site-badge" src="../img/sites/cardforge.svg" alt="CardForge 图标">
+                    <span class="site-body">
+                        <span class="site-name">CardForge</span>
+                        <span class="site-host">cardforgeapp.gg</span>
+                        <span class="site-desc">英文组卡器，在线组卡并导出卡表</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://www.pokemon-card.com/" role="link" tabindex="0" aria-label="宝可梦卡牌官网 日版">
+                    <img class="site-badge" src="../img/sites/jp.png" alt="宝可梦卡牌官网图标">
+                    <span class="site-body">
+                        <span class="site-name">宝可梦卡牌官网（日）</span>
+                        <span class="site-host">pokemon-card.com</span>
+                        <span class="site-desc">日版卡牌资料、赛制说明与官方组卡器</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+                <a class="site-card" data-href="https://pokecabook.com/" role="link" tabindex="0" aria-label="ポケカブック">
+                    <img class="site-badge" src="../img/sites/pokecabook.png" alt="ポケカブック图标">
+                    <span class="site-body">
+                        <span class="site-name">ポケカブック</span>
+                        <span class="site-host">pokecabook.com</span>
+                        <span class="site-desc">日版新卡情报与上位卡组速报</span>
+                    </span>
+                    <span class="site-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </div><!-- /.site-columns -->
+
+</div><!-- /.page-wrap -->
+
+<!-- 公共页脚栏：统一由 js/footer.js 生成，改一处全站生效 -->
+<script src="../js/footer.js"></script>
+
+</body>
+</html>
